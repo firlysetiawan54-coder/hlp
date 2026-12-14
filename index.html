@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSD2Live Web — Editor Preview</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">P</span><div><b>PSD2Live Web</b><small>Browser Editor · Starter</small></div></div>
+  <div class="top-actions">
+    <button id="newProject">New</button><button id="openProject">Open Project</button>
+    <button id="saveProject" class="primary">Save Project</button>
+    <button id="exportImage">Export PNG</button>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="panel left">
+    <div class="panel-head"><b>Project</b><button id="importFiles">＋ Import</button></div>
+    <input id="fileInput" type="file" accept="image/*" multiple hidden>
+    <input id="projectInput" type="file" accept=".json,.psd2live-web" hidden>
+    <div class="section-title">LAYERS <span id="layerCount">0</span></div>
+    <div id="layers" class="layers empty">Import PNG / JPG / WebP to begin.</div>
+    <div class="section-title">TOOLS</div>
+    <div class="tool-grid">
+      <button class="tool active" data-tool="select">↖ Select</button>
+      <button class="tool" data-tool="move">✥ Move</button>
+      <button class="tool" data-tool="mesh">◇ Mesh*</button>
+      <button class="tool" data-tool="bone">╱ Bone*</button>
+    </div>
+    <p class="hint">* Mesh editing and bone rigging are planned modules, not implemented in this starter.</p>
+  </aside>
+  <section class="center">
+    <div class="canvas-toolbar"><span id="activeTool">Select tool</span><span>Canvas · <span id="canvasSize">1280 × 720</span></span><button id="fitCanvas">Fit</button></div>
+    <div class="stage-wrap"><div class="stage" id="stage"><div class="checker"></div><div id="artboard" class="artboard"><div id="emptyState"><b>Your canvas is ready</b><span>Import an image to start.</span></div></div></div></div>
+    <div class="statusbar"><span id="status">Ready</span><span>WebGL renderer integration: pending</span></div>
+  </section>
+  <aside class="panel right">
+    <div class="panel-head"><b>Inspector</b><span class="muted" id="selectedName">No selection</span></div>
+    <div class="section-title">TRANSFORM</div>
+    <label>Position X <output id="xOut">0</output><input id="posX" type="range" min="-300" max="300" value="0"></label>
+    <label>Position Y <output id="yOut">0</output><input id="posY" type="range" min="-300" max="300" value="0"></label>
+    <label>Scale <output id="scaleOut">100%</output><input id="scale" type="range" min="10" max="200" value="100"></label>
+    <label>Rotation <output id="rotOut">0°</output><input id="rotation" type="range" min="-180" max="180" value="0"></label>
+    <label>Opacity <output id="opacityOut">100%</output><input id="opacity" type="range" min="0" max="100" value="100"></label>
+    <div class="section-title">ANIMATION</div>
+    <div class="timeline-controls"><button id="play">▶ Play</button><button id="addKey">＋ Keyframe</button></div>
+    <div class="timeline"><div class="ruler"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span></div><div class="track"><span>Selected layer</span><div id="keys"></div></div></div>
+    <p class="hint">Timeline is a UI prototype. Keyframes are stored in the project JSON; interpolation and motion playback are not implemented yet.</p>
+    <div class="section-title">PROJECT INFO</div>
+    <div class="info"><span>Format</span><b>.psd2live-web JSON</b></div><div class="info"><span>Assets</span><b id="assetCount">0</b></div>
+  </aside>
+</main>
+<footer>PSD2Live Web Starter · Independent browser prototype · Not an official PSD2Live build</footer>
+<script src="app.js"></script>
+</body></html>
